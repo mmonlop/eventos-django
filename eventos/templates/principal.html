@@ -1,0 +1,21 @@
+{%extends 'base.html'%}
+
+{%block contenido%}
+
+<h2>Eventos</h2>
+
+<h3>Filtro</h3>
+
+<form action="" method="get">
+
+    <label for="nombre">Nombre</label>
+    <input type="text" name="nombre" id="nombre" value="{{nombre}}">
+    <button type="submit">Enviar</button>
+    
+</form>
+
+{%for evento in eventos%}
+    <p>{{evento.nombre}}</p>
+{%endfor%}
+
+{%endblock%}

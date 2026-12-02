@@ -1,0 +1,7 @@
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.buscar_eventos, name='eventos'),
+    path('evento/nuevo',views.nuevo_evento,name='nuevo_evento')
+]
