@@ -1,24 +1,18 @@
-{%extends 'base.html'%}
+{% extends 'base.html' %}
 
-{%block contenido%}
-
-<h2>Nuevo Evento</h2>
-
+{% block contenido %}
+<h1>Nuevo Evento</h1>
 
 <form action="" method="post">
+    {% csrf_token %}
 
-    {%csrf_token%}
+    {{formulario}}
 
-    <label for="nombre">Nombre: </label>
-    <input type="text" name="nombre" id="nombre">
-    <br><br>
-    <label for="direccion">Direccion: </label>
-    <input type="text" name="direccion" id="direccion">
-    <br><br>
-    <label for="aforo">Aforo: </label>
-    <input type="text" name="aforo" id="aforo">
-    
-    <button type="submit">Filtrar</button>
+    <button type="submit">Crear</button>
+
 </form>
+{{mensaje}}
 
-{%endblock%}
+<a href="{% url 'eventos' %}">Cancelar</a>
+
+{% endblock %}
