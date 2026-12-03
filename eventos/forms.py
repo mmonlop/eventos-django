@@ -27,3 +27,38 @@ class EventoForm(forms.Form):
         return aforo
 
 #7.4, 7.5, 7.6, 7.7 (añadir error)
+
+# nombre, correo electrónico, tipos de actividades favoritas, fecha preferida, 
+# turno de mañana o tarde, presupuesto máximo y observaciones
+class PreferenciasNavidad(forms.Form):
+    TIPOS = [
+        ("concierto", "Concierto"),
+        ("teatro", "Teatro"),
+        ("taller", "Taller"),
+    ]
+
+    TURNOS = [
+        ("mañana", "Mañana"),
+        ("tarde","Tarde")
+    ]
+
+    nombre = forms.CharField(max_length=100)
+    correo = forms.EmailField()
+    actividades_fav = forms.MultipleChoiceField(
+        choices=TIPOS,
+        widget=forms.CheckboxSelectMultiple,
+        label='Actividades Favoritas'
+    )
+
+    fecha = forms.DateField(
+        label='Fecha Preferida',
+        widget=forms.DateInput(attrs={
+            "type": "date",
+            "class": "form-control"
+        })
+    )
+
+    turno = forms.ChoiceField(choices=TURNOS)
+    presupuesto_max = forms.IntegerField()
+    observaciones = forms.CharField(widget=forms.Textarea)
+    

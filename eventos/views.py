@@ -1,12 +1,12 @@
 from django.shortcuts import render,redirect
 from eventos.models import Evento
-from .forms import EventoForm
+from .forms import EventoForm,PreferenciasNavidad
 
 # Create your views here.
 def buscar_eventos(request):
 
     eventos = Evento.objects.all().order_by('nombre')
-    nombre = request.GET.get("nombre", " ")
+    nombre = request.GET.get("nombre", "")
 
     if nombre:
         eventos = eventos.filter(nombre__icontains=nombre)
@@ -44,3 +44,8 @@ def nuevo_evento(request):
         formulario = EventoForm()
         
     return render(request, 'nuevo_evento.html',{'formulario':formulario})
+
+
+def form_preferencias(request):
+    formulario = PreferenciasNavidad()
+    return render(request, 'formPreferencias.html', {'formulario':formulario})

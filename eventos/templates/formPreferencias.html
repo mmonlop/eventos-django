@@ -1,0 +1,13 @@
+{%extends 'base.html'%}
+
+{%block contenido%}
+
+<h2>Formulario de Preferencias</h2>
+
+<form action="" method="post">
+    {{formulario}}
+    <button type="submit">Enviar</button>
+</form>
+
+<a href="{%url 'eventos'%}">Volver</a>
+{%endblock%}
