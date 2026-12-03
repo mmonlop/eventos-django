@@ -4,3 +4,26 @@ class EventoForm(forms.Form):
     nombre = forms.CharField(max_length=100, label='Nombre:', required=True)
     direccion = forms.CharField(max_length=100, label='Dirección: ')
     aforo = forms.IntegerField(min_value=0, max_value=500, label='Aforo:')
+
+    def validar_correo(email):
+        if not email.lower().endswith("@correo.es"):
+            raise forms.ValidationError(
+                "El correo no es valido"
+            )
+
+    email = forms.EmailField(label='Correo', validators=[validar_correo])
+    #fecha = forms.DateField(widget=forms.DateInput)
+    #contrasena = forms.CharField(widget=forms.PasswordInput)
+    #terminado = forms.BooleanField(required=True)
+    #gratuito = forms.RadioSelect()
+
+    def clean_aforo(self):
+        aforo = self.cleaned_data["aforo"]
+
+        if aforo < 50:
+            raise forms.ValidationError(
+                "El aforo no puede ser menor de 50"
+            )
+        return aforo
+
+#7.4, 7.5, 7.6, 7.7 (añadir error)
