@@ -97,4 +97,10 @@ class ContactoForm(forms.ModelForm):
     class Meta:
         model = Contacto
         fields = "__all__"
+
+        widgets = {
+                "email": forms.EmailInput(
+                attrs={"class": "form-control",}
+            )
+        }
         
