@@ -1,6 +1,7 @@
 from django.shortcuts import render,redirect
 from eventos.models import Evento
-from .forms import EventoForm,PreferenciasNavidad
+from .forms import EventoForm,PreferenciasNavidad,ContactoForm
+from django.contrib import messages
 
 # Create your views here.
 def buscar_eventos(request):
@@ -38,8 +39,10 @@ def nuevo_evento(request):
             direccion = formulario.cleaned_data["direccion"]
             aforo = formulario.cleaned_data["aforo"]
 
-            evento = Evento.objects.create(nombre=nombre,direccion=direccion,aforo=aforo)
-            return redirect('eventos')
+            evento = Evento.objects.create(nombre=nombre,direccion=direccion,aforo=aforo)  
+            messages.success(request,"Evento registrado correctamente")
+
+            #return redirect('eventos')
     else:
         formulario = EventoForm()
         
@@ -49,3 +52,15 @@ def nuevo_evento(request):
 def form_preferencias(request):
     formulario = PreferenciasNavidad()
     return render(request, 'formPreferencias.html', {'formulario':formulario})
+
+def contacto(request):
+    if request.method == "POST":
+        formulario = ContactoForm(request.POST)
+        if formulario.is_valid():
+            formulario.save()
+            messages.success(request, "Mensaje enviado")
+            return redirect('eventos')
+    else:
+        formulario = ContactoForm()
+
+    return render(request, 'contacto.html', {'formulario': formulario})

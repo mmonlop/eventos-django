@@ -6,7 +6,10 @@
 <form action="" method="post">
     {% csrf_token %}
 
-    {{formulario}}
+    {{formulario.as_p}}
+
+
+
 
     <button type="submit">Crear</button>
 
