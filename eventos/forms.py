@@ -1,6 +1,7 @@
 from django import forms
 from .models import Evento, Contacto
 
+
 # class EventoForm(forms.Form):
 #     nombre = forms.CharField(max_length=100, label='Nombre:', required=True)
 #     direccion = forms.CharField(max_length=100, label='Dirección: ')
@@ -97,10 +98,10 @@ class ContactoForm(forms.ModelForm):
     class Meta:
         model = Contacto
         fields = "__all__"
+        exclude = ["fecha_creacion"]
 
         widgets = {
                 "email": forms.EmailInput(
                 attrs={"class": "form-control",}
             )
         }
-        

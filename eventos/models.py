@@ -25,5 +25,8 @@ class Contacto(models.Model):
     email = models.EmailField()
     telefono = models.CharField(max_length=11)
     mensaje = models.TextField()
+    fecha_creacion = models.DateField(null=True)
+    #usuario = models.ForeignKey('auth.User',on_delete=models.CASCADE,null=True)
+
     def __str__(self):
         return f"{self.nombre} - {self.email}"

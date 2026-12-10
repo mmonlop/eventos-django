@@ -1,18 +1,20 @@
 {% extends 'base.html' %}
 
 {% block contenido %}
-<h1 class="text-center text-danger ">Nuevo Evento</h1>
+<h1 class="text-center text-danger ">{{action}}</h1>
 
 <form action="" method="post">
     {% csrf_token %}
 
+    
+
     {{formulario.as_p}}
-
-
-
+    
     <button type="submit" class="btn btn-danger">Crear</button>
-
 </form>
+
+
+
 {{mensaje}}
 
 <a href="{% url 'eventos' %}">Cancelar</a>
